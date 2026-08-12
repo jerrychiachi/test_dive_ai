@@ -18,6 +18,10 @@ const navLinks = [
   { label: "About us", href: "/aboutus" },
 ];
 
+// aboutus 導覽列原本就有這顆「工具分類」按鈕（當時尚未接上任何目的地）。
+// 工具箱既然改以情境分類，這裡讓它直接帶到分類區塊。
+const toolsAnchor = "/ai-toolbox#tools";
+
 function BoltIcon({ className }: { className: string }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -62,6 +66,27 @@ export function SiteHeader() {
               {link.label}
             </Link>
           ))}
+
+          <Link
+            href={toolsAnchor}
+            className="flex items-center gap-1 rounded hover:text-gray-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+          >
+            工具分類
+            <svg
+              className="w-3.5 h-3.5 text-gray-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M19 9l-7 7-7-7"
+              />
+            </svg>
+          </Link>
         </div>
 
         <div className="flex items-center gap-3">
