@@ -1,19 +1,23 @@
 import Link from "next/link";
 import { lineSeedTW } from "../fonts";
+import { SiteFooter, SiteHeader } from "../site-chrome";
 
 // 實習 Agent 產品介紹頁
-// 色彩一律取自 AGENTS.md 的 design tokens。
+// 版面、色彩、字級皆對齊現有的 app/aboutus/page.tsx，說明見 site-chrome.tsx。
 
 const steps = [
   {
+    step: "01",
     title: "盤點你的方向",
     body: "先聊聊你的科系、想投的產業與時間，幫你把「好像什麼都可以」收斂成三、四個具體目標。",
   },
   {
+    step: "02",
     title: "一起改履歷",
     body: "針對每個目標職缺，逐段檢視你的履歷，指出哪裡太籠統、哪些經驗值得放大，並給可直接套用的寫法。",
   },
   {
+    step: "03",
     title: "模擬面試練手感",
     body: "依職缺出題，一題一題陪你練；答完立刻回饋，讓你在正式面試前就先跑過一遍。",
   },
@@ -22,82 +26,93 @@ const steps = [
 export default function InternshipAgentPage() {
   return (
     <div
-      className={`${lineSeedTW.className} min-h-screen bg-[#FAFCFE] text-[#0E0E2C] antialiased`}
+      className={`${lineSeedTW.className} min-h-screen bg-[#FBFBFA] text-gray-800 font-sans selection:bg-blue-100 selection:text-blue-700`}
     >
-      <main className="mx-auto w-full max-w-3xl px-5 pb-20 pt-10 sm:px-6 sm:pt-14">
-        {/* 返回 */}
-        <Link
-          href="/ai-toolbox"
-          className="inline-flex items-center gap-1.5 rounded-md text-sm font-bold text-[#32738F] transition-colors hover:text-[#0E0E2C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#32738F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFCFE]"
-        >
-          <span aria-hidden="true">←</span>
-          回 AI 工具箱
-        </Link>
+      <SiteHeader />
 
+      <main className="pt-12 pb-16">
         {/* Hero */}
-        <section className="mt-8">
-          <span className="mb-4 inline-block rounded-full bg-[#F8C0A0]/40 px-3 py-1 text-xs font-bold tracking-wider text-[#32738F]">
-            實習 Agent
+        <section className="max-w-3xl mx-auto text-center px-4 pt-8 pb-14">
+          <span className="text-[#2563EB] font-semibold text-xs tracking-[0.25em] uppercase block mb-4">
+            I N T E R N S H I P &nbsp; A G E N T
           </span>
-          <h1 className="text-3xl font-extrabold leading-snug tracking-tight sm:text-4xl md:leading-[1.2]">
-            找實習這件事，有人陪你一起跑
+          <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight leading-[1.25] mb-8">
+            找實習這件事，
+            <br />
+            有人陪你一起跑。
           </h1>
-          <p className="mt-5 text-base leading-relaxed text-[#32738F] sm:text-lg">
+          <p className="text-gray-600 text-sm md:text-base leading-relaxed max-w-2xl mx-auto">
             不是再丟給你一份「投履歷技巧懶人包」，而是從你的實際情況出發，陪你把履歷改好、把面試練熟，一路走到真的投出去、拿到回音。
           </p>
         </section>
 
-        {/* 它會怎麼幫你 */}
-        <section className="mt-12">
-          <h2 className="mb-6 text-sm font-bold uppercase tracking-widest text-[#8C8CA1]">
+        {/* 三個步驟 */}
+        <section className="max-w-5xl mx-auto px-4 mb-24">
+          <h2 className="text-gray-900 font-bold text-lg mb-6 text-center">
             它會怎麼幫你
           </h2>
-          <ol className="space-y-4">
-            {steps.map((step, index) => (
+          <ol className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {steps.map((item) => (
               <li
-                key={step.title}
-                className="flex gap-4 rounded-2xl border border-[#ECF1F4] bg-white p-5 sm:p-6"
+                key={item.step}
+                className="bg-white border border-gray-100/80 rounded-2xl p-8 shadow-[0_2px_12px_-4px_rgba(0,0,0,0.05)] hover:shadow-md transition-shadow"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#6FC1CC]/20 text-base font-extrabold text-[#32738F]">
-                  {index + 1}
+                <span className="text-[#2563EB] text-2xl font-bold block mb-4">
+                  {item.step}
                 </span>
-                <div>
-                  <h3 className="text-base font-bold text-[#0E0E2C]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#8C8CA1]">
-                    {step.body}
-                  </p>
-                </div>
+                <h3 className="text-gray-900 font-bold text-lg mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-gray-500 text-sm leading-relaxed">
+                  {item.body}
+                </p>
               </li>
             ))}
           </ol>
         </section>
 
+        {/* 適合誰 */}
+        <section className="bg-[#F8F7F4] py-16 px-4 mb-20 border-y border-gray-100">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="text-gray-900 font-bold text-xl md:text-2xl mb-6">
+              如果你有這些狀況，它幫得上忙
+            </h2>
+            <ul className="text-gray-600 text-sm md:text-base leading-relaxed space-y-3">
+              <li>履歷改了很多版，但不確定到底哪一版比較好。</li>
+              <li>想投實習，卻不知道自己的經歷適合什麼職缺。</li>
+              <li>面試前只能自己對著鏡子練，沒有人給回饋。</li>
+            </ul>
+          </div>
+        </section>
+
         {/* CTA：尚在開發中 */}
-        <section className="mt-12 rounded-2xl border border-[#ECF1F4] bg-white p-6 sm:p-8">
-          <h2 className="text-lg font-bold text-[#0E0E2C]">準備好要開始了嗎？</h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#8C8CA1]">
+        <section className="max-w-3xl mx-auto text-center px-4 mb-8">
+          <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-3">
+            準備好要開始了嗎？
+          </h2>
+          <p className="text-gray-500 text-sm leading-relaxed mb-6 max-w-xl mx-auto">
             實習 Agent 正在收尾，還沒開放試用。上線後我們會在共學牆與電子報第一時間通知你。
           </p>
-          <div className="mt-5 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <button
               type="button"
               disabled
               aria-disabled="true"
-              className="inline-flex cursor-not-allowed items-center justify-center rounded-full bg-[#ECF1F4] px-6 py-3 text-sm font-bold text-[#8C8CA1]"
+              className="bg-gray-100 text-gray-400 font-medium text-sm px-6 py-2.5 rounded-full inline-flex items-center cursor-not-allowed"
             >
               還在開發中
             </button>
             <Link
               href="/ai-toolbox"
-              className="inline-flex items-center justify-center rounded-full border border-[#32738F] px-6 py-3 text-sm font-bold text-[#32738F] transition-colors hover:bg-[#32738F] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#32738F] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+              className="bg-white border border-[#2563EB] text-[#2563EB] hover:bg-blue-50 font-medium text-sm px-6 py-2.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
             >
               先看看其他工具
             </Link>
           </div>
         </section>
       </main>
+
+      <SiteFooter />
     </div>
   );
 }

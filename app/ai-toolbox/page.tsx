@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { lineSeedTW } from "./fonts";
+import { SiteFooter, SiteHeader } from "./site-chrome";
 
 // AI 工具箱 首頁
-// 色彩一律取自 AGENTS.md 的 design tokens：
-//   Primary #6FC1CC / Secondary #32738F / Warm #F8C0A0
-//   Onyx #0E0E2C / Slate #8C8CA1 / Dorian #ECF1F4 / Cloud #FAFCFE
+// 版面、色彩、字級皆對齊現有的 app/aboutus/page.tsx，讓本頁與站上其他頁面
+// 看起來屬於同一個網站。主色沿用 aboutus 的 #2563EB，相關說明見 site-chrome.tsx。
 
 type Tool = {
   name: string;
-  description: string;
+  summary: string;
   href?: string; // 有連結代表已可使用；無連結代表尚在開發中
   tag: string;
 };
@@ -16,26 +16,26 @@ type Tool = {
 const tools: Tool[] = [
   {
     name: "實習 Agent",
-    description:
+    summary:
       "從找實習、改履歷到模擬面試，一步步陪你把「想投但不知道怎麼開始」變成「已經投出去了」。",
     href: "/ai-toolbox/internship-agent",
     tag: "可以試用",
   },
   {
     name: "履歷健檢",
-    description:
+    summary:
       "把履歷貼上來，AI 會逐段點出哪裡太模糊、哪裡可以量化，並給出可以直接改的建議。",
     tag: "還在開發中",
   },
   {
     name: "報告小幫手",
-    description:
+    summary:
       "上傳資料與大綱，協助你整理成結構清楚的簡報或書面報告，附上引用來源方便查證。",
     tag: "還在開發中",
   },
   {
     name: "面試模擬器",
-    description:
+    summary:
       "依你應徵的職缺出題，一題一題陪你練，答完即時回饋，讓正式面試不再是第一次。",
     tag: "還在開發中",
   },
@@ -44,36 +44,102 @@ const tools: Tool[] = [
 export default function AiToolboxPage() {
   return (
     <div
-      className={`${lineSeedTW.className} min-h-screen bg-[#FAFCFE] text-[#0E0E2C] antialiased`}
+      className={`${lineSeedTW.className} min-h-screen bg-[#FBFBFA] text-gray-800 font-sans selection:bg-blue-100 selection:text-blue-700`}
     >
-      <main className="mx-auto w-full max-w-5xl px-5 pb-20 pt-14 sm:px-6 sm:pt-20">
+      <SiteHeader />
+
+      <main className="pt-12 pb-16">
         {/* Hero */}
-        <section className="max-w-2xl">
-          <span className="mb-4 inline-block rounded-full bg-[#ECF1F4] px-3 py-1 text-xs font-bold tracking-wider text-[#32738F]">
-            AI 工具箱
+        <section className="max-w-3xl mx-auto text-center px-4 pt-8 pb-14">
+          <span className="text-[#2563EB] font-semibold text-xs tracking-[0.25em] uppercase block mb-4">
+            A I &nbsp; T O O L B O X
           </span>
-          <h1 className="text-3xl font-extrabold leading-snug tracking-tight sm:text-4xl md:text-5xl md:leading-[1.2]">
-            把 AI，變成你隨手可用的即戰力
+          <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight leading-[1.25] mb-8">
+            把 AI，
+            <br />
+            變成隨手可用的即戰力。
           </h1>
-          <p className="mt-5 text-base leading-relaxed text-[#32738F] sm:text-lg">
+          <p className="text-gray-600 text-sm md:text-base leading-relaxed max-w-2xl mx-auto">
             這裡收錄我們為共學夥伴打造的小工具。每一個都對準一個具體、真的會卡住你的情境——先解決那件事，而不是給你一個什麼都能做、卻不知從何用起的大模型。
           </p>
         </section>
 
         {/* 工具清單 */}
-        <section className="mt-12 sm:mt-16">
-          <h2 className="mb-6 text-sm font-bold uppercase tracking-widest text-[#8C8CA1]">
-            目前的工具
-          </h2>
-          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <section className="max-w-5xl mx-auto px-4 mb-24">
+          <h2 className="text-gray-900 font-bold text-lg mb-6">目前的工具</h2>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {tools.map((tool) => (
-              <li key={tool.name}>
+              <li key={tool.name} className="flex">
                 <ToolCard tool={tool} />
               </li>
             ))}
           </ul>
         </section>
+
+        {/* 使用方式說明 */}
+        <section className="bg-[#F8F7F4] py-16 px-4 mb-20 border-y border-gray-100">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-gray-900 font-bold text-xl md:text-2xl text-center mb-10">
+              工具箱怎麼用？
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+              {[
+                {
+                  step: "01",
+                  title: "先找情境",
+                  body: "不用先想「該用哪個 AI」，先想你現在卡在哪一步。",
+                },
+                {
+                  step: "02",
+                  title: "挑一個工具",
+                  body: "每個工具只處理一件事，照著它的流程走就好。",
+                },
+                {
+                  step: "03",
+                  title: "帶回你的成果",
+                  body: "做完的履歷、報告或練習紀錄，都能直接帶去共學牆討論。",
+                },
+              ].map((item) => (
+                <div key={item.step} className="flex flex-col items-center">
+                  <span className="text-[#2563EB] text-2xl font-bold block mb-3">
+                    {item.step}
+                  </span>
+                  <h3 className="text-gray-900 font-bold text-base mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-gray-500 text-sm leading-relaxed">
+                    {item.body}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="max-w-3xl mx-auto text-center px-4 mb-8">
+          <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-6">
+            想先看看工具長什麼樣子？
+          </h2>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              href="/ai-toolbox/internship-agent"
+              className="bg-[#2563EB] hover:bg-blue-700 text-white font-medium text-sm px-6 py-2.5 rounded-full flex items-center gap-1.5 shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+            >
+              認識實習 Agent
+              <span aria-hidden="true">↗</span>
+            </Link>
+            <Link
+              href="#"
+              className="bg-white border border-[#2563EB] text-[#2563EB] hover:bg-blue-50 font-medium text-sm px-6 py-2.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+            >
+              訂閱 Newsletter
+            </Link>
+          </div>
+        </section>
       </main>
+
+      <SiteFooter />
     </div>
   );
 }
@@ -82,39 +148,39 @@ function ToolCard({ tool }: { tool: Tool }) {
   const available = Boolean(tool.href);
 
   return (
-    <div className="flex h-full flex-col rounded-2xl border border-[#ECF1F4] bg-white p-6 shadow-[0_2px_16px_-8px_rgba(14,14,44,0.12)]">
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <h3 className="text-lg font-bold text-[#0E0E2C]">{tool.name}</h3>
+    <div className="w-full flex flex-col bg-white border border-gray-100/80 rounded-2xl p-8 shadow-[0_2px_12px_-4px_rgba(0,0,0,0.05)] hover:shadow-md transition-shadow">
+      <div className="flex items-start justify-between gap-3 mb-2">
+        <h3 className="text-gray-900 font-bold text-lg">{tool.name}</h3>
         <span
-          className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold ${
+          className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${
             available
-              ? "bg-[#6FC1CC]/20 text-[#32738F]"
-              : "bg-[#ECF1F4] text-[#8C8CA1]"
+              ? "bg-blue-50 text-[#2563EB]"
+              : "bg-gray-100 text-gray-400"
           }`}
         >
           {tool.tag}
         </span>
       </div>
 
-      <p className="flex-1 text-sm leading-relaxed text-[#8C8CA1]">
-        {tool.description}
+      <p className="flex-1 text-gray-500 text-sm leading-relaxed">
+        {tool.summary}
       </p>
 
-      <div className="mt-5">
+      <div className="mt-6">
         {available ? (
           <Link
             href={tool.href!}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#32738F] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#0E0E2C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#32738F] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+            className="bg-[#2563EB] hover:bg-blue-700 text-white font-medium text-sm px-5 py-2.5 rounded-full inline-flex items-center gap-1.5 shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
           >
             進一步了解
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true">↗</span>
           </Link>
         ) : (
           <button
             type="button"
             disabled
             aria-disabled="true"
-            className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-full bg-[#ECF1F4] px-5 py-2.5 text-sm font-bold text-[#8C8CA1]"
+            className="bg-gray-100 text-gray-400 font-medium text-sm px-5 py-2.5 rounded-full inline-flex items-center cursor-not-allowed"
           >
             還在開發中
           </button>
