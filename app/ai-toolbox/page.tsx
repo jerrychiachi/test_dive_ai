@@ -3,6 +3,7 @@ import Link from "next/link";
 import styles from "./ai-toolbox.module.css";
 import { lineSeedTW } from "./fonts";
 import { SiteFooter, SiteHeader } from "./site-chrome";
+import { WishPool } from "./wish-pool";
 
 // AI 工具箱 首頁
 // 視覺語言取自 feature/homepage 分支的呆一步 AI 首頁（品牌色、大圓角卡片、
@@ -165,9 +166,37 @@ export default function AiToolboxPage() {
               </p>
             </div>
 
+            {/* 快捷鍵：直接跳到想看的情境，不用一路往下捲 */}
+            <ul className={styles.shortcuts} aria-label="快速跳到情境">
+              {scenarios.map((scenario) => (
+                <li key={scenario.id}>
+                  <a className={styles.shortcut} href={`#${scenario.id}`}>
+                    {scenario.title}
+                    <span className={styles.shortcutCount}>
+                      {scenario.tools.length}
+                    </span>
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a
+                  className={`${styles.shortcut} ${styles.shortcutWish}`}
+                  href="#wish"
+                >
+                  工具許願池
+                  <span aria-hidden="true">✦</span>
+                </a>
+              </li>
+            </ul>
+
             <div className={styles.scenarios}>
               {scenarios.map((scenario) => (
-                <section key={scenario.id} aria-labelledby={`${scenario.id}-title`}>
+                <section
+                  key={scenario.id}
+                  id={scenario.id}
+                  className={styles.anchor}
+                  aria-labelledby={`${scenario.id}-title`}
+                >
                   <div className={styles.scenarioHeading}>
                     <div>
                       <h3 id={`${scenario.id}-title`}>{scenario.title}</h3>
@@ -188,6 +217,26 @@ export default function AiToolboxPage() {
                 </section>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* 工具許願池 */}
+        <section
+          className={styles.panel}
+          id="wish"
+          aria-labelledby="wish-title"
+          style={{ borderRadius: 0, paddingTop: 0 }}
+        >
+          <div className={`${styles.container} ${styles.anchor}`}>
+            <div className={styles.sectionHeading}>
+              <p className={styles.eyebrow}>WISH POOL</p>
+              <h2 id="wish-title">沒有你要的工具？來許願</h2>
+              <p>
+                工具箱要做什麼，是看大家真的卡在哪裡決定的。說出你想要的工具，敲碗的人越多，我們就越早做。
+              </p>
+            </div>
+
+            <WishPool />
           </div>
         </section>
 
