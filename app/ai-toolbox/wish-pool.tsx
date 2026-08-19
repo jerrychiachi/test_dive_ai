@@ -65,7 +65,7 @@ const seedWishes: Wish[] = [
     kind: "new-tool",
     text: "希望有工具可以幫我看程式碼哪裡錯，還要說明為什麼錯。",
     votes: 18,
-    meta: "資工系 · 3 天前",
+    meta: "阿哲 · 3 天前",
   },
   {
     id: "seed-2",
@@ -73,7 +73,7 @@ const seedWishes: Wish[] = [
     tool: "報告小幫手",
     text: "希望可以直接吃 PDF，不用自己先複製貼上。",
     votes: 14,
-    meta: "傳播系 · 5 天前",
+    meta: "小魚 · 5 天前",
   },
   {
     id: "seed-3",
@@ -81,7 +81,7 @@ const seedWishes: Wish[] = [
     tool: "履歷健檢",
     text: "建議可以再具體一點，現在有些回饋看完還是不知道怎麼改。",
     votes: 11,
-    meta: "生科系 · 上週",
+    meta: "Yuting · 上週",
   },
 ];
 
@@ -92,7 +92,7 @@ export function WishPool() {
   const [kind, setKind] = useState<WishKindId>("new-tool");
   const [tool, setTool] = useState(toolNames[0]);
   const [draft, setDraft] = useState("");
-  const [department, setDepartment] = useState("");
+  const [nickname, setNickname] = useState("");
   const [wishes, setWishes] = useState<Wish[]>(seedWishes);
   const [justSent, setJustSent] = useState(false);
 
@@ -112,7 +112,7 @@ export function WishPool() {
         tool: selectedKind.needsTool ? tool : undefined,
         text,
         votes: 1,
-        meta: `${department.trim() || "匿名"} · 剛剛`,
+        meta: `${nickname.trim() || "匿名"} · 剛剛`,
       },
       ...prev,
     ]);
@@ -193,15 +193,15 @@ export function WishPool() {
         </div>
 
         <div className={styles.wishField}>
-          <label htmlFor="wish-department">你的系所（選填）</label>
+          <label htmlFor="wish-nickname">你的暱稱（選填）</label>
           <input
-            id="wish-department"
+            id="wish-nickname"
             className={styles.wishText}
-            name="department"
+            name="nickname"
             type="text"
-            placeholder="例如：資工系"
-            value={department}
-            onChange={(event) => setDepartment(event.target.value)}
+            placeholder="例如：小布"
+            value={nickname}
+            onChange={(event) => setNickname(event.target.value)}
           />
         </div>
 
